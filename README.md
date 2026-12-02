@@ -84,10 +84,11 @@ prism/
 - [ ] Run controlled experiments and document results
 - [ ] Add tests, limitations, and reproducibility instructions
 
-## 9. Scope and limitations
+## 9. Scope and design boundaries
 
-PRISM is intended as an educational engineering proof of concept, not a production MLOps platform. Release recommendations are advisory and depend on the quality of the selected data, metrics, and thresholds. Monitoring cannot guarantee model safety or correctness.
+PRISM focuses on batch-based monitoring of tabular machine-learning workflows. Its core scope covers a reference model, incoming data batches, feature-distribution monitoring, model-quality measurements when ground-truth labels are available, and interpretable release guidance.
 
+The system is not intended to replace a full MLOps platform or make autonomous production-release decisions. Monitoring signals depend on the selected data, metrics, and thresholds; detected drift does not necessarily mean model performance has degraded, and stable input distributions do not guarantee that a model remains reliable.
 
 ---
 *Built as part of an engineering portfolio exploring reliable and responsible ML systems.*
