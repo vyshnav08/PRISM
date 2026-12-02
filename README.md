@@ -18,19 +18,45 @@ PRISM explores a compact monitoring workflow that makes these changes visible an
 - Combine monitoring signals into an interpretable reliability assessment.
 - Generate a release recommendation with supporting evidence.
 
-## 3. Workflow overview
+## 3. System architecture
+
+PRISM is organised as a monitoring pipeline that compares a reference model and dataset against incoming data batches. Monitoring outputs are consolidated into a reliability assessment that supports a human-reviewed release decision.
 
 ```mermaid
 flowchart TD
-    A[Reference dataset] --> B[Train baseline model]
-    B --> C[Baseline metrics]
-    D[Incoming batch] --> E[Data validation]
-    E --> F[Drift and quality monitoring]
-    C --> G[Reliability assessment]
-    F --> G
-    G --> H[Release recommendation]
-    H --> I[Report or dashboard]
+    subgraph Input["1. Data and model inputs"]
+        A[Reference dataset] --> B[Baseline training pipeline]
+        C[Incoming data batch]
+        D[Candidate model]
+    end
+    subgraph Processing["2. Validation and monitoring"]
+        B --> E[Reference profile and baseline metrics]
+        C --> F[Data validation]
+        F --> G[Feature drift analyser]
+        C --> H[Prediction service]
+        D --> H
+        H --> I[Prediction and quality monitor]
+        J[Ground-truth labels] --> I
+    end
+    subgraph Decision["3. Reliability and decision support"]
+        E --> K[Monitoring signal aggregator]
+        G --> K
+        I --> K
+        K --> L[Reliability assessment]
+        L --> M[Release recommendation]
+        M --> N[Dashboard and evidence report]
+    end
 ```
+
+**Architectural layers**
+
+1. **Input layer:** Supplies the reference dataset, incoming data batches, candidate model, and labels when available.
+2. **Baseline layer:** Establishes reference feature profiles and baseline model metrics.
+3. **Monitoring layer:** Validates incoming records and evaluates feature drift and model-quality indicators.
+4. **Assessment layer:** Combines monitoring signals into an interpretable reliability assessment.
+5. **Decision-support layer:** Presents findings and a recommendation for human review; it does not autonomously deploy or roll back models.
+
+**Data flow:** Incoming batches are validated before analysis. Drift and quality signals are compared with the reference baseline, aggregated, and presented with supporting metrics so that a reviewer can understand the recommendation.
 
 ## 4. Core components
 
