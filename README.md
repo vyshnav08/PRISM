@@ -24,27 +24,27 @@ PRISM is organised as a monitoring pipeline that compares a reference model and 
 
 ```mermaid
 flowchart TD
-    subgraph Input["1. Data and model inputs"]
-        A[Reference dataset] --> B[Baseline training pipeline]
-        C[Incoming data batch]
+    subgraph Input["INPUTS"]
+        A[Reference data] --> B[Train baseline]
+        C[New data batch]
         D[Candidate model]
     end
-    subgraph Processing["2. Validation and monitoring"]
-        B --> E[Reference profile and baseline metrics]
-        C --> F[Data validation]
-        F --> G[Feature drift analyser]
-        C --> H[Prediction service]
+    subgraph Monitor["MONITORING"]
+        B --> E[Baseline metrics]
+        C --> F[Validate data]
+        F --> G[Drift check]
+        C --> H[Generate predictions]
         D --> H
-        H --> I[Prediction and quality monitor]
-        J[Ground-truth labels] --> I
+        H --> I[Quality check]
+        J[True labels] --> I
     end
-    subgraph Decision["3. Reliability and decision support"]
-        E --> K[Monitoring signal aggregator]
+    subgraph Decision["DECISION SUPPORT"]
+        E --> K[Combine signals]
         G --> K
         I --> K
-        K --> L[Reliability assessment]
-        L --> M[Release recommendation]
-        M --> N[Dashboard and evidence report]
+        K --> L[Assess reliability]
+        L --> M[Release guidance]
+        M --> N[Dashboard report]
     end
 ```
 
