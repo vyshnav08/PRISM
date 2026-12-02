@@ -1,9 +1,8 @@
 # PRISM
 ### Production Reliability Intelligence for Machine Learning Systems
 
-> A proof-of-concept for monitoring ML model quality, detecting data drift, and supporting safer model-release decisions.
+> An ML reliability system focused on model-quality monitoring, data-drift detection, and evidence-based release decisions.
 
-**Status:** In design · Proof of concept planned
 
 ## 1. Problem
 
@@ -19,7 +18,7 @@ PRISM explores a compact monitoring workflow that makes these changes visible an
 - Combine monitoring signals into an interpretable reliability assessment.
 - Generate a release recommendation with supporting evidence.
 
-## 3. Proposed workflow
+## 3. Workflow overview
 
 ```mermaid
 flowchart TD
@@ -33,7 +32,7 @@ flowchart TD
     H --> I[Report or dashboard]
 ```
 
-## 4. Planned proof-of-concept features
+## 4. Core components
 
 | Component | Responsibility |
 |---|---|
@@ -44,13 +43,13 @@ flowchart TD
 | Recommendation layer | Explain whether a candidate release should proceed, be reviewed, or be held |
 | Report | Present metrics, drift findings, and limitations |
 
-## 5. Evaluation plan
+## 5. Evaluation methodology
 
 The prototype will use a documented dataset and controlled data-shift scenarios. Planned evaluation includes baseline-versus-shifted performance, drift-detection behaviour, false alarms, and the effect of monitoring thresholds.
 
 No performance results are claimed yet. Results will be added after experiments are run and reproducibly documented.
 
-## 6. Proposed technology
+## 6. Technology stack
 
 - Python
 - pandas and NumPy
@@ -60,7 +59,7 @@ No performance results are claimed yet. Results will be added after experiments 
 
 The final stack may change as the implementation is developed.
 
-## 7. Planned repository structure
+## 7. Repository structure
 
 ```text
 prism/
@@ -89,9 +88,6 @@ prism/
 
 PRISM is intended as an educational engineering proof of concept, not a production MLOps platform. Release recommendations are advisory and depend on the quality of the selected data, metrics, and thresholds. Monitoring cannot guarantee model safety or correctness.
 
-## 10. Current state
-
-This repository currently documents the design and implementation plan. Code, screenshots, and measured results will be added as they are created.
 
 ---
 *Built as part of an engineering portfolio exploring reliable and responsible ML systems.*
